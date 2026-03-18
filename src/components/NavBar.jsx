@@ -38,7 +38,7 @@ const NavBar = () => {
               background: 'linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary))',
               padding: '2px', // Thin glowing border effect
               borderRadius: '12px',
-              boxShadow: '0 0 15px rgba(0,229,255,0.4)',
+              boxShadow: '0 0 15px rgba(0,123,255,0.4)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -46,16 +46,17 @@ const NavBar = () => {
               height: '40px',
               overflow: 'hidden'
             }}>
-              <img src={logoImg} alt="祈青堂" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px' }} />
+              <img src={logoImg} alt="祈青棠" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px' }} />
             </div>
             <span style={{ fontSize: '1.5rem', fontWeight: '800', letterSpacing: '2px' }} className="gradient-text">
-              祈青堂
+              祈青棠
             </span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="desktop-menu" style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
             <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>主页</Link>
+            <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>关于我们</Link>
             <Link to="/pricing" className={`nav-link ${location.pathname === '/pricing' ? 'active' : ''}`}>价格表</Link>
             
             {/* Dropdown for Companions */}

@@ -1,6 +1,6 @@
-# 祈青堂 (Qi Qing Tang) Website
+# 祈青棠 (Qi Qing Tang) Website
 
-Welcome to the promotional website for the **祈青堂** gaming companion group. 
+Welcome to the promotional website for the **祈青棠** gaming companion group. 
 This project is built with React and Vite, featuring a modern design with glassmorphism, to showcase our services and companions.
 
 ## Setup Instructions

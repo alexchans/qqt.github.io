@@ -25,14 +25,14 @@ const Home = () => {
             border: '2px solid rgba(255, 255, 255, 0.1)',
             boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
           }}>
-            <img src={logoImg} alt="祈青堂 Logo" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
+            <img src={logoImg} alt="祈青棠 Logo" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
           </div>
 
           <h1 style={{ fontSize: '3rem', marginBottom: '16px', fontWeight: '700' }}>
-            祈青堂
+            祈青棠
           </h1>
           <p style={{ fontSize: '1.125rem', color: 'var(--color-text-secondary)', marginBottom: '50px', lineHeight: '1.8', maxWidth: '600px' }}>
-            极致技术与完美体验的交汇。我们为您提供最纯粹的陪伴与高水准的游戏组队服务。
+            致力于打造高品质的游戏陪伴与竞技体验平台。我们以专业的服务与真诚的态度，为您的每一场对局保驾护航。
           </p>
 
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -49,6 +49,19 @@ const Home = () => {
               挑选陪陪
             </Link>
             
+            <a href="https://www.xiaohongshu.com/user/profile/646238d40000000012037f42?xsec_token=ABlmPgClwBimKUEZqQ9wj3vQ6I2JfSJ8xe8u0P3EfRjUI=&xsec_source=pc_note" target="_blank" rel="noopener noreferrer" 
+               style={{ 
+                 display: 'inline-flex', alignItems: 'center', gap: '8px', 
+                 padding: '14px 32px', fontSize: '1rem', 
+                 background: '#ff2442', color: '#fff', 
+                 borderRadius: '8px', fontWeight: '600', transition: 'opacity 0.2s, transform 0.2s', textDecoration: 'none'
+               }}
+               onMouseEnter={e => { e.currentTarget.style.opacity = '0.9'; e.currentTarget.style.transform = 'translateY(-2px)' }}
+               onMouseLeave={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'translateY(0)' }}
+            >
+              关注小红书
+            </a>
+
             <a href="https://discord.gg/gXusxMesyD" target="_blank" rel="noopener noreferrer" 
                style={{ 
                  display: 'inline-flex', alignItems: 'center', gap: '10px', 

@@ -8,7 +8,7 @@ const Pricing = () => {
         <div style={{ width: '100%', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}>
           <img 
             src={priceImg} 
-            alt="祈青堂价格表" 
+            alt="祈青棠价格表" 
             style={{ width: '100%', height: 'auto', display: 'block' }}
             loading="lazy"
             decoding="async"

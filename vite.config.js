@@ -4,7 +4,7 @@ import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/qqt.github.io/',
+  base: '/',
   plugins: [
     react(),
     ViteImageOptimizer({

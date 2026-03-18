@@ -1,15 +1,23 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { User, Shield, Star, MessageSquare } from 'lucide-react';
 
 import entertainmentImg from '../assets/images/陪陪/娱乐/001.jpg';
 import technicalImg from '../assets/images/陪陪/技术/001.jpg';
 import topImg from '../assets/images/陪陪/顶尖/001.jpg';
 
+// Import 头牌 images
+import toupaiYuleImg from '../assets/images/陪陪/头牌/娱乐.jpg';
+import toupaiJishuImg from '../assets/images/陪陪/头牌/技术.jpg';
+
 const companionsData = [
-  { id: 1, name: '初夏', category: 'entertainment', rating: 4.8, games: ['金铲铲之战', '鹅鸭杀'], tags: ['甜美音色', '情绪价值爆满', '随叫随到'], imgColor: '#ff758c', image: entertainmentImg },
-  { id: 2, name: '锋影', category: 'technical', rating: 4.9, games: ['无畏契约'], tags: ['神话局', '枪法锁头', '耐心教学'], imgColor: '#00c6ff', image: technicalImg },
-  { id: 3, name: '无心', category: 'top', rating: 5.0, games: ['王者荣耀'], tags: ['前职业中单', '百段刺客', '逆风翻盘'], imgColor: '#ffd700', image: topImg },
+  { id: 1, name: '初夏', category: '娱乐陪', imgColor: '#ff758c', image: entertainmentImg },
+  { id: 2, name: '锋影', category: '技术陪', imgColor: '#007bff', image: technicalImg },
+  { id: 3, name: '无心', category: '顶尖陪', imgColor: '#ffd700', image: topImg },
+];
+
+const toupaiData = [
+  { id: 't2', name: '技术头牌', category: '头牌', imgColor: '#007bff', image: toupaiJishuImg },
+  { id: 't1', name: '娱乐头牌', category: '头牌', imgColor: '#ff758c', image: toupaiYuleImg },
 ];
 
 const categoryTitles = {
@@ -27,10 +35,10 @@ const categoryDescriptions = {
 const Companions = () => {
   const { category } = useParams();
   
-  // Filter by category if specified, otherwise show all
+  // Filter by category if specified, otherwise show the exclusive TouPai
   const displayedCompanions = category 
     ? companionsData.filter(c => c.category === category)
-    : companionsData;
+    : toupaiData;
 
   return (
     <div className="companions-page container animate-fade-in" style={{ padding: '20px 24px 100px' }}>
@@ -39,7 +47,7 @@ const Companions = () => {
           fontSize: '2.5rem', 
           marginBottom: '16px', 
           fontWeight: '700',
-          color: category === 'top' ? '#ffd700' : category === 'technical' ? '#00e5ff' : category === 'entertainment' ? '#ff758c' : 'var(--color-text-primary)'
+          color: category === 'top' ? '#ffd700' : category === 'technical' ? '#007bff' : category === 'entertainment' ? '#ff758c' : 'var(--color-text-primary)'
         }}>
           {category ? categoryTitles[category] : '全部陪陪'}
         </h1>
@@ -50,7 +58,7 @@ const Companions = () => {
         {!category && (
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '30px' }}>
             <Link to="/companions/top" className="btn-secondary" style={{ borderColor: '#a855f7', color: '#a855f7' }}>顶尖陪</Link>
-            <Link to="/companions/technical" className="btn-secondary" style={{ borderColor: '#00e5ff', color: '#00e5ff' }}>技术陪</Link>
+            <Link to="/companions/technical" className="btn-secondary" style={{ borderColor: '#007bff', color: '#007bff' }}>技术陪</Link>
             <Link to="/companions/entertainment" className="btn-secondary" style={{ borderColor: '#ff7eb3', color: '#ff7eb3' }}>娱乐陪</Link>
           </div>
         )}
@@ -59,7 +67,16 @@ const Companions = () => {
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '40px', maxWidth: '1300px', margin: '0 auto' }}>
         {displayedCompanions.length > 0 ? (
           displayedCompanions.map(person => (
-            <div key={person.id} className="glass-panel" style={{ width: '100%', maxWidth: '380px', flex: '1 1 350px', overflow: 'hidden', padding: '0', display: 'flex', flexDirection: 'column', transition: 'transform 0.3s ease, box-shadow 0.3s ease' }} 
+            <div key={person.id} className="glass-panel" style={{ 
+              width: '100%', 
+              maxWidth: !category ? '600px' : '380px', 
+              flex: !category ? '1 1 500px' : '1 1 350px', 
+              overflow: 'hidden', 
+              padding: '0', 
+              display: 'flex', 
+              flexDirection: 'column', 
+              transition: 'transform 0.3s ease, box-shadow 0.3s ease' 
+            }} 
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-8px)';
                 e.currentTarget.style.boxShadow = `0 10px 30px ${person.imgColor}40`;
