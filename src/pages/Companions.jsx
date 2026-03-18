@@ -10,9 +10,9 @@ import toupaiYuleImg from '../assets/images/陪陪/头牌/娱乐.jpg';
 import toupaiJishuImg from '../assets/images/陪陪/头牌/技术.jpg';
 
 const companionsData = [
-  { id: 1, name: '初夏', category: '娱乐陪', imgColor: '#ff758c', image: entertainmentImg },
-  { id: 2, name: '锋影', category: '技术陪', imgColor: '#007bff', image: technicalImg },
-  { id: 3, name: '无心', category: '顶尖陪', imgColor: '#ffd700', image: topImg },
+  { id: 1, name: '初夏', category: 'entertainment', imgColor: '#ff758c', image: entertainmentImg },
+  { id: 2, name: '锋影', category: 'technical', imgColor: '#007bff', image: technicalImg },
+  { id: 3, name: '无心', category: 'top', imgColor: '#ffd700', image: topImg },
 ];
 
 const toupaiData = [
